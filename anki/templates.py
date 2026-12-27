@@ -1,6 +1,6 @@
 """Module with templates for llm chain"""
 
-from langchain.prompts import ChatPromptTemplate
+from langchain_core.prompts import ChatPromptTemplate
 
 from anki.response_schema import (
     LIST_OUTPUT_PARSER,

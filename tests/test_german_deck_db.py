@@ -1,23 +1,20 @@
 import pytest
-from sqlalchemy import create_engine
-from sqlalchemy.orm import sessionmaker
+from sqlalchemy.exc import IntegrityError
 
-from anki.german_deck_db import Base, GermanDeckDatabase, NoteModel
+from anki.german_deck_db import GermanDeckDatabase, NoteModel
 
 
 @pytest.fixture(scope="function")
 def test_db():
     """Fixture for setting up an in-memory SQLite database for testing."""
-    engine = create_engine("sqlite:///:memory:")
-    Base.metadata.create_all(engine)
-    Session = sessionmaker(bind=engine)
-    return Session
+    db = GermanDeckDatabase(":memory:")
+    yield db
+    db.close()
 
 
 def test_add_note_success(test_db):
     """Test that a note can be added successfully to the database."""
-    db = GermanDeckDatabase(":memory:")  # Use in-memory database for testing
-    db.Session = test_db  # Override Session for testing
+    db = test_db
 
     db.add_note(
         german_word="lernen",
@@ -27,7 +24,7 @@ def test_add_note_success(test_db):
         other_forms="lernte, gelernt",
     )
 
-    session = test_db()
+    session = test_db.Session()
     note = session.query(NoteModel).filter_by(german_word="lernen").first()
 
     assert note is not None
@@ -38,10 +35,18 @@ def test_add_note_success(test_db):
     session.close()
 
 
+def test_failed_insert_rolls_back(tmp_path):
+    db = GermanDeckDatabase(str(tmp_path / "notes.db"))
+    with pytest.raises(IntegrityError):
+        db.add_note(None, "word", "a", "b")
+    db.add_note("Wort", "word", "c", "d")
+    assert [note.german_word for note in db.load_notes()] == ["Wort"]
+    db.close()
+
+
 def test_load_notes(test_db):
     """Test that all notes can be loaded from the database."""
-    db = GermanDeckDatabase(":memory:")
-    db.Session = test_db
+    db = test_db
 
     db.add_note(
         german_word="lesen",
@@ -68,8 +73,7 @@ def test_load_notes(test_db):
 
 def test_note_with_no_other_forms(test_db):
     """Test adding a note with no other forms."""
-    db = GermanDeckDatabase(":memory:")
-    db.Session = test_db
+    db = test_db
 
     db.add_note(
         german_word="sprechen",
@@ -79,7 +83,7 @@ def test_note_with_no_other_forms(test_db):
         other_forms=None,
     )
 
-    session = test_db()
+    session = test_db.Session()
     note = session.query(NoteModel).filter_by(german_word="sprechen").first()
 
     assert note is not None
@@ -89,8 +93,7 @@ def test_note_with_no_other_forms(test_db):
 
 def test_database_persistence(test_db):
     """Test that notes are correctly persisted in the database."""
-    db = GermanDeckDatabase(":memory:")
-    db.Session = test_db
+    db = test_db
 
     db.add_note(
         german_word="fahren",
@@ -106,7 +109,7 @@ def test_database_persistence(test_db):
     assert notes[0].german_word == "fahren"
 
     # Restart session to check persistence
-    new_session = test_db()
+    new_session = test_db.Session()
     persisted_notes = new_session.query(NoteModel).all()
     assert len(persisted_notes) == 1
     assert persisted_notes[0].german_word == "fahren"
