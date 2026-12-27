@@ -1,6 +1,6 @@
 """Module with response schemas for llm"""
 
-from langchain.output_parsers import ResponseSchema, StructuredOutputParser
+from langchain_classic.output_parsers import ResponseSchema, StructuredOutputParser
 
 # Create a structured output parser based on the schema
 LIST_OUTPUT_PARSER = StructuredOutputParser.from_response_schemas(

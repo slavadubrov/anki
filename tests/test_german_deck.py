@@ -45,9 +45,10 @@ class MockGermanModel:
 
 @pytest.fixture
 def german_deck(tmp_path):
-    with patch(
-        "anki.german_deck_db.GermanDeckDatabase", new=MockGermanDeckDatabase
-    ), patch("anki.german_model.GermanModel", new=MockGermanModel):
+    with (
+        patch("anki.german_deck_db.GermanDeckDatabase", new=MockGermanDeckDatabase),
+        patch("anki.german_model.GermanModel", new=MockGermanModel),
+    ):
         deck_id = 2059400110
         model_id = 1607392319
         test_file_path = tmp_path / "test_deck"

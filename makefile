@@ -1,71 +1,38 @@
-# Makefile for setting up a Python virtual environment, installing dependencies, and managing the project
+.PHONY: setup install venv lock clean format lint types scan test tests check run help
 
-PROJECT_DIR := $(shell pwd)
-BIN_DIR := $(PROJECT_DIR)/venv/bin
-SRC_DIR := $(PROJECT_DIR)/anki
-NOTEBOOKS_DIR := $(PROJECT_DIR)/notebooks
-TESTS_DIR := $(PROJECT_DIR)/tests
+setup:
+	uv sync --locked
 
-# Use PYTHONPATH and PATH from .env file if it exists
--include .env
+format:
+	uv run --locked ruff check --fix .
+	uv run --locked ruff format .
 
-.PHONY: install clean test lint format run help
+lint:
+	uv run --locked ruff check .
+	uv run --locked ruff format --check .
 
-venv:
-	python3.12 -m venv venv
-	$(BIN_DIR)/python -m pip install --upgrade pip
+types:
+	uv run --locked pyrefly check
 
+scan:
+	SKYLOS_NO_TELEMETRY=1 uv run --locked skylos . -a --gate --no-upload --no-clipboard --format concise
 
-.env: venv
-	@echo "PYTHONPATH=$(shell pwd)" >> .env
-	@echo "PATH=$(shell pwd)/$(BIN_DIR):$$PATH" >> .env
+install venv: setup
 
-venv/dependencies: venv .env requirements.lock
-	$(BIN_DIR)/pip install -r requirements.lock
-	@touch venv/dependencies
-
-venv/test-dependencies: venv/dependencies requirements-test.txt
-	$(BIN_DIR)/pip install -r requirements-test.txt
-	@touch venv/test-dependencies
-
-install: venv/dependencies
+lock:
+	uv lock
+	uv export --locked --no-dev --no-emit-project --no-hashes --no-annotate --no-header --quiet -o requirements.lock
 
 clean:
-	rm -rf venv
-	find . -type f -name '*.pyc' -delete
-	find . -type d -name '__pycache__' -delete
+	uv run --locked ruff clean
 
-requirements.lock: venv .env
-	$(BIN_DIR)/pip install -r requirements.txt
-	$(BIN_DIR)/pip freeze > requirements.lock
-	touch requirements.lock
+test tests:
+	uv run --locked python -m pytest -q
 
-lock: requirements.lock
-
-format: venv/test-dependencies
-	$(BIN_DIR)/autoflake --recursive $(SRC_DIR) $(NOTEBOOKS_DIR)
-	$(BIN_DIR)/isort $(SRC_DIR) $(NOTEBOOKS_DIR)
-	$(BIN_DIR)/black $(SRC_DIR) $(NOTEBOOKS_DIR)
-	$(BIN_DIR)/ruff check --fix $(SRC_DIR) $(NOTEBOOKS_DIR)
-
-lint: venv/test-dependencies
-	$(BIN_DIR)/flake8 $(SRC_DIR)
-	$(BIN_DIR)/pylint $(SRC_DIR)
-	$(BIN_DIR)/mypy $(SRC_DIR)
-
-tests: venv/test-dependencies
-	$(BIN_DIR)/pytest --cov=$(SRC_DIR) --cov-report=term-missing $(TESTS_DIR)
+check: lint types scan test
 
 run:
-	$(BIN_DIR)/python -m $(SRC_DIR)
+	PYTHONPATH="$(CURDIR)" uv run --locked jupyter lab notebooks
 
 help:
-	@echo "Available commands:"
-	@echo "  make install          : Set up virtual environment and install dependencies"
-	@echo "  make clean            : Remove virtual environment and cached files"
-	@echo "  make lock      : Create or update requirements.lock file"
-	@echo "  make format           : Format the code"
-	@echo "  make lint             : Run linters"
-	@echo "  make test             : Run tests"
-	@echo "  make run              : Run the application"
-	@echo "  make help             : Show this help message"
+	@echo "make setup, make test, make check, make run, make format, make lock, make clean"

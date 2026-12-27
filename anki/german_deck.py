@@ -4,6 +4,7 @@ This module provides a `GermanDeck` class to create Anki decks, add notes,
 save them to a SQLite database, and export them as Anki package files (.apkg).
 """
 
+from contextlib import closing
 from pathlib import Path
 
 import genanki
@@ -60,29 +61,25 @@ class GermanDeck:
 
     def save_deck(self) -> None:
         """Save the deck to a SQLite database and export it as an Anki package (.apkg) file."""
-        # Initialize the database connection
-        db = GermanDeckDatabase(self.db_path)
-
-        # Save each note in the deck to the database
-        for note in self.deck.notes:
-            db.add_note(
-                german_word=note.fields[0],
-                translation=note.fields[1],
-                german_sentence=note.fields[2],
-                english_sentence=note.fields[3],
-                other_forms=note.fields[4],
-            )
+        with closing(GermanDeckDatabase(str(self.db_path))) as db:
+            # Save each note in the deck to the database
+            for note in self.deck.notes:
+                db.add_note(
+                    german_word=note.fields[0],
+                    translation=note.fields[1],
+                    german_sentence=note.fields[2],
+                    english_sentence=note.fields[3],
+                    other_forms=note.fields[4],
+                )
 
         # Save the deck to an Anki package file
         genanki.Package(self.deck).write_to_file(self.apkg_path)
 
     def load_deck(self) -> None:
         """Load notes from a SQLite database and add them to the Anki deck."""
-        # Initialize the database connection
-        db = GermanDeckDatabase(self.db_path)
-
-        # Load notes from the database
-        notes = db.load_notes()
+        with closing(GermanDeckDatabase(str(self.db_path))) as db:
+            # Load notes from the database
+            notes = db.load_notes()
 
         # Convert each database record into a genanki.Note and add it to the deck
         for note_model in notes:

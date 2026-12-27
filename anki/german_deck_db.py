@@ -1,9 +1,7 @@
 """Module for working with SQLite database for storing Anki cards using SQLAlchemy."""
 
-from typing import List, Optional
-
 from sqlalchemy import Column, Integer, String, Text, create_engine
-from sqlalchemy.orm import Session, declarative_base, sessionmaker
+from sqlalchemy.orm import declarative_base, sessionmaker
 
 # Base class for SQLAlchemy models
 Base = declarative_base()
@@ -19,7 +17,7 @@ class NoteModel(Base):
     translation: str = Column(String, nullable=False)
     german_sentence: str = Column(Text, nullable=False)
     english_sentence: str = Column(Text, nullable=False)
-    other_forms: Optional[str] = Column(String, nullable=True)
+    other_forms: str | None = Column(String, nullable=True)
 
 
 class GermanDeckDatabase:
@@ -36,13 +34,16 @@ class GermanDeckDatabase:
         Base.metadata.create_all(self.engine)
         self.Session = sessionmaker(bind=self.engine)
 
+    def close(self) -> None:
+        self.engine.dispose()
+
     def add_note(
         self,
         german_word: str,
         translation: str,
         german_sentence: str,
         english_sentence: str,
-        other_forms: Optional[str] = None,
+        other_forms: str | None = None,
     ) -> None:
         """
         Add a new note to the database.
@@ -54,7 +55,6 @@ class GermanDeckDatabase:
             english_sentence (str): The English translation of the German sentence.
             other_forms (Optional[str]): Other forms of the German word, if any.
         """
-        session: Session = self.Session()
         new_note = NoteModel(
             german_word=german_word,
             translation=translation,
@@ -62,21 +62,18 @@ class GermanDeckDatabase:
             english_sentence=english_sentence,
             other_forms=other_forms,
         )
-        session.add(new_note)
-        session.commit()
-        session.close()
+        with self.Session.begin() as session:
+            session.add(new_note)
 
-    def load_notes(self) -> List[NoteModel]:
+    def load_notes(self) -> list[NoteModel]:
         """
         Load all notes from the database.
 
         Returns:
             List[NoteModel]: A list of all notes in the database.
         """
-        session: Session = self.Session()
-        notes: List[NoteModel] = session.query(NoteModel).all()
-        session.close()
-        return notes
+        with self.Session() as session:
+            return session.query(NoteModel).all()
 
 
 # Example usage:
