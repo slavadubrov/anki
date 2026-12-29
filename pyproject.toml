@@ -1,27 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
 [project]
 name = "anki"
-version = "0.1.0"
+version = "0.2.0"
+description = "Turn German words into an Anki deck: two flashcards with an example sentence for each word"
+readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12"
 dependencies = [
-    "genanki",
-    "sqlalchemy",
-    "langchain",
-    "langchain-classic>=1.1.0",
-    "langchain-core>=1.9.5",
+    "genanki>=0.13.1",
     "langchain-openai>=1.8.11",
+    "pydantic>=2.7.0",
     "python-dotenv>=1.2.4",
 ]
 
 [dependency-groups]
 dev = [
-    "ruff",
-    "pyrefly",
-    "skylos",
-    "pytest",
     "jupyterlab>=4.7.0",
-    "nbformat>=5.11.1",
-    "pytest-cov>=7.1.0",
+    "pyrefly",
+    "pytest",
+    "ruff",
+    "skylos",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["E501"] # texts for the model
+
+[tool.skylos]
+# Local files that are not in Git.
+exclude = [".env", ".env.*", ".skylos"]
+# Pyrefly checks the types here, and there is no pre-commit file.
+ignore = ["SKY-R101", "SKY-R104"]
+
+[tool.skylos.gate]
+max_high = 0
+max_quality = 100000 # complexity and style findings are advice
 
 [tool.uv]
 exclude-newer = "7 days"
