@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="472" viewBox="0 0 840 472" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="anki-call-title anki-call-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="anki-call-title">One model call turns a word list into complete notes</title><desc id="anki-call-desc">Your text is a list of words, also with translations into another language. One call to gpt-6-luna returns a note for each word with five fields: the word with its article, the closest English word, one simple German sentence on level B1, the same sentence in English, and the past forms or the plural.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="anki-call-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="anki-call-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="472" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">You bring the words, one model call fills in the rest</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">The code sends your text together with what each field must contain.</text>
+<text x="32" y="116" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#17211B">Your text</text>
+<rect x="32" y="128" width="200" height="176" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="46" y="154" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">leihen - давать взаймы</text>
+<text x="46" y="180" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">ähnlich - похожий</text>
+<text x="46" y="206" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">der Betreuer</text>
+<text x="46" y="232" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">noch ein mal</text>
+<text x="46" y="258" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" fill="#C50E72">Mädchen</text>
+<text x="46" y="284" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="400" fill="#17211B">…</text>
+<path d="M132 304V340" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#anki-call-arrow-flow)"/>
+<rect x="32" y="344" width="200" height="60" rx="10" fill="#17211B" stroke="#17211B" stroke-width="1.5"/><text x="132" y="369.8" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600" fill="#F7F7F4" text-anchor="middle">gpt-6-luna</text><text x="132" y="387.96" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#A8B8AF" text-anchor="middle">one call for the whole list</text>
+<path d="M232 374H256V216H280" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#anki-call-arrow-flow)"/>
+<text x="284" y="116" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#17211B">One complete note for each word</text>
+<rect x="284" y="128" width="524" height="275" rx="10" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<text x="298" y="151" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" fill="#17211B">german_word</text>
+<text x="298" y="170" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">the word, a noun with its article</text>
+<text x="562" y="161" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#C50E72">das Mädchen</text>
+<path d="M298 183h496" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="206" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" fill="#17211B">translation</text>
+<text x="298" y="225" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">the closest English word</text>
+<text x="562" y="216" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">the girl</text>
+<path d="M298 238h496" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="261" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" fill="#17211B">german_sentence</text>
+<text x="298" y="280" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">one simple sentence, level B1</text>
+<text x="562" y="271" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">Das Mädchen spielt im Park.</text>
+<path d="M298 293h496" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="316" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" fill="#17211B">english_sentence</text>
+<text x="298" y="335" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">the same in simple English</text>
+<text x="562" y="326" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">The girl is playing in the park.</text>
+<path d="M298 348h496" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="298" y="371" font-family="IBM Plex Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13.5" font-weight="600" fill="#17211B">other_forms</text>
+<text x="298" y="390" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">verb: past forms, noun: plural</text>
+<text x="562" y="381" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">die Mädchen</text>
+<text x="284" y="428" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">These values were written by hand, see notebooks/0-anki.ipynb. A model can</text><text x="284" y="447" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">be wrong: read its notes before you add them to the deck.</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="522" viewBox="0 0 840 522" role="img" preserveAspectRatio="xMidYMid meet" data-visual-system="byte-diagram-v2" data-theme="light" aria-labelledby="anki-cards-title anki-cards-desc" shape-rendering="geometricPrecision" text-rendering="geometricPrecision">
+<title id="anki-cards-title">One German word becomes two flashcards</title><desc id="anki-cards-desc">A note is one row in german_vocabulary.db: the German word vereinbaren, the translation to agree, a German sentence, its English version and the other forms. Card 1 shows the German word, sentence and forms and asks for the English word. Card 2 shows the English word and sentence and asks for the German word.</desc>
+<style data-visual-system="byte-diagram-v2">* { animation: none !important; }</style>
+<defs><marker id="anki-cards-arrow-flow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#17211B"/></marker><marker id="anki-cards-arrow-fail" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="#F2148E"/></marker></defs>
+<rect width="840" height="522" rx="14" fill="#F7F7F4"/>
+<text x="32" y="48" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="20" font-weight="700" fill="#17211B">One German word becomes two flashcards</text><text x="32" y="72" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="400" fill="#59645E">The first word of notebooks/0-anki.ipynb. Each card asks in one direction.</text>
+<text x="32" y="110" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#17211B">One note</text>
+<text x="332" y="110" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">a row in german_vocabulary.db</text>
+<rect x="32" y="122" width="300" height="262" rx="10" fill="#FFFFFF" stroke="#0B6B45" stroke-width="2"/>
+<text x="48" y="148" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">German word</text>
+<text x="48" y="168" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650" fill="#17211B">vereinbaren</text>
+<path d="M48 178h268" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="198" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">Translation</text>
+<text x="48" y="218" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="650" fill="#17211B">to agree</text>
+<path d="M48 228h268" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="248" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">German sentence</text>
+<text x="48" y="268" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">Wir haben ein Treffen vereinbart.</text>
+<path d="M48 278h268" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="298" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">English sentence</text>
+<text x="48" y="318" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">We agreed on a meeting.</text>
+<path d="M48 328h268" fill="none" stroke="#D8DDD9" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="348" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">Other forms</text>
+<text x="48" y="368" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">vereinbarte, hat vereinbart</text>
+<text x="404" y="110" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#17211B">Card 1: German to English</text>
+<rect x="404" y="122" width="404" height="166" rx="12" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<path d="M405 216h402v60a11 11 0 0 1 -11 11h-380a11 11 0 0 1 -11 -11z" fill="#FDECF5"/>
+<path d="M404 216h404" fill="none" stroke="#17211B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="424" y="148" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#17211B">vereinbaren</text>
+<text x="424" y="170" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">Wir haben ein Treffen vereinbart.</text>
+<text x="424" y="192" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">Other forms: vereinbarte, hat vereinbart</text>
+<text x="424" y="242" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#C50E72">to agree</text>
+<text x="424" y="264" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">We agreed on a meeting.</text>
+<text x="792" y="148" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">question</text>
+<text x="792" y="242" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#C50E72" text-anchor="end">answer</text>
+<text x="404" y="314" font-family="Space Grotesk, IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="600" fill="#17211B">Card 2: English to German</text>
+<rect x="404" y="326" width="404" height="166" rx="12" fill="#FFFFFF" stroke="#17211B" stroke-width="1.5"/>
+<path d="M405 398h402v82a11 11 0 0 1 -11 11h-380a11 11 0 0 1 -11 -11z" fill="#FDECF5"/>
+<path d="M404 398h404" fill="none" stroke="#17211B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="424" y="352" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#17211B">to agree</text>
+<text x="424" y="374" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">We agreed on a meeting.</text>
+<text x="424" y="424" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="700" fill="#C50E72">vereinbaren</text>
+<text x="424" y="446" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">Wir haben ein Treffen vereinbart.</text>
+<text x="424" y="468" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="400" fill="#17211B">Other forms: vereinbarte, hat vereinbart</text>
+<text x="792" y="352" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E" text-anchor="end">question</text>
+<text x="792" y="424" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#C50E72" text-anchor="end">answer</text>
+<path d="M332 205H400" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#anki-cards-arrow-flow)"/>
+<path d="M332 330H366V409" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M366 409H400" fill="none" stroke="#17211B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#anki-cards-arrow-flow)"/>
+<text x="32" y="424" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">Export writes both cards of every</text><text x="32" y="443" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">note into german_vocabulary.apkg.</text><text x="32" y="462" font-family="IBM Plex Sans, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="400" fill="#59645E">You import this file into Anki.</text>
+</svg>
